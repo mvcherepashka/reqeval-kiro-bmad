@@ -1,0 +1,68 @@
+{
+    // вкладка «запуск и отладка» (ctrl+shift+d): выбрать пункт в списке сверху и нажать зелёный треугольник или f5.
+    // ключ и модель берутся из reqeval/.env (образец: reqeval/.env.example)
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "0. результаты моих прогонов (без модели и ключа)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/llm_review.py",
+            "args": ["--show"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        },
+        {
+            "name": "1. проверка без сети (заглушка вместо модели)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/llm_review.py",
+            "args": ["--runs", "1", "--dry-run"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        },
+        {
+            "name": "2. какие модели есть по ключу",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/llm_review.py",
+            "args": ["--list-models"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        },
+        {
+            "name": "3. эксперимент: 10 прогонов каждого подхода",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/llm_review.py",
+            "args": ["--runs", "10"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        },
+        {
+            "name": "4. reqeval на контрольном примере",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/reqeval.py",
+            "args": ["examples/author_requirements.json", "examples/author_truth.json",
+                     "examples/author_run1.json", "examples/author_run2.json", "-o", "out.json"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        },
+        {
+            "name": "5. бесплатные модели openrouter",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/reqeval/llm_review.py",
+            "args": ["--list-free"],
+            "cwd": "${workspaceFolder}/reqeval",
+            "console": "integratedTerminal",
+            "env": {"PYTHONUTF8": "1"}
+        }
+    ]
+}

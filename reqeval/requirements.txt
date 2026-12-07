@@ -1,0 +1,9 @@
+# reqeval.py и llm_review.py используют только стандартную библиотеку Python 3.10+.
+# Тесты:
+pytest>=8.0
+# Статистическая обработка и графики (../experiment/analyze.py, ../live_tools/evaluate_live.py):
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+# По желанию, только для провайдера GigaChat (llm_review.py --provider gigachat):
+# langchain-gigachat

@@ -1,0 +1,16 @@
+{
+  "approach": "plain",
+  "run": 9,
+  "model": "openai/gpt-oss-120b",
+  "protocol": "openai",
+  "base_url": "https://api.groq.com/openai/v1",
+  "temperature": 0.7,
+  "seconds": 37.5,
+  "attempts": 1,
+  "findings": 17,
+  "date": "2026-12-06T17:07:36",
+  "requests": 1,
+  "prompt_tokens": 957,
+  "completion_tokens": 3162,
+  "api_seconds": 7.1
+}

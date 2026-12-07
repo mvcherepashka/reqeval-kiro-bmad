@@ -1,0 +1,58 @@
+{
+  "defects": 3,
+  "runs": [
+    {
+      "findings": 4,
+      "found": [
+        "D1",
+        "D3"
+      ],
+      "recall": 0.6666666666666666,
+      "precision": 0.75,
+      "f1": 0.7058823529411765,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 0.0,
+        "inconsistent": 1.0
+      }
+    },
+    {
+      "findings": 2,
+      "found": [
+        "D1",
+        "D2"
+      ],
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 1.0,
+        "inconsistent": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "recall": {
+      "mean": 0.6666666666666666,
+      "sd": 0.0
+    },
+    "precision": {
+      "mean": 0.875,
+      "sd": 0.1767766952966369
+    },
+    "f1": {
+      "mean": 0.7529411764705882,
+      "sd": 0.06655122646461624
+    },
+    "found_in_every_run": [
+      "D1"
+    ],
+    "found_in_any_run": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "stability": 0.3333333333333333
+  }
+}

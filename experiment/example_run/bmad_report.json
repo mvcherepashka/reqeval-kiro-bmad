@@ -1,0 +1,46 @@
+{
+  "defects": 3,
+  "runs": [
+    {
+      "findings": 9,
+      "found": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "f1": 0.5,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 1.0,
+        "inconsistent": 1.0
+      }
+    }
+  ],
+  "summary": {
+    "recall": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "precision": {
+      "mean": 0.3333333333333333,
+      "sd": 0.0
+    },
+    "f1": {
+      "mean": 0.5,
+      "sd": 0.0
+    },
+    "found_in_every_run": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "found_in_any_run": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "stability": 1.0
+  }
+}

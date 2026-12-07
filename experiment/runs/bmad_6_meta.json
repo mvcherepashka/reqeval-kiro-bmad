@@ -1,0 +1,16 @@
+{
+  "approach": "bmad",
+  "run": 6,
+  "model": "openai/gpt-oss-120b",
+  "protocol": "openai",
+  "base_url": "https://api.groq.com/openai/v1",
+  "temperature": 0.7,
+  "seconds": 80.0,
+  "attempts": 2,
+  "findings": 13,
+  "date": "2026-12-06T17:00:27",
+  "requests": 2,
+  "prompt_tokens": 2342,
+  "completion_tokens": 6832,
+  "api_seconds": 19.2
+}

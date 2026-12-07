@@ -1,0 +1,17 @@
+{
+  "approach": "kiro",
+  "run": 10,
+  "provider": "",
+  "model": "openai/gpt-oss-120b",
+  "protocol": "openai",
+  "base_url": "https://api.groq.com/openai/v1",
+  "temperature": 0.7,
+  "seconds": 50.7,
+  "attempts": 1,
+  "findings": 16,
+  "date": "2026-12-06T21:45:48",
+  "requests": 2,
+  "prompt_tokens": 3334,
+  "completion_tokens": 4427,
+  "api_seconds": 10.3
+}

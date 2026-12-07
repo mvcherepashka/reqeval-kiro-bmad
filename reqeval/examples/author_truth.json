@@ -1,0 +1,5 @@
+[
+  {"id": "D1", "type": "ambiguous", "req_ids": ["R2"], "description": "«быстро» не задаёт измеримый порог задержки"},
+  {"id": "D2", "type": "compound", "req_ids": ["R3"], "description": "в одном требовании два: голосовая рекомендация и графики"},
+  {"id": "D3", "type": "inconsistent", "req_ids": ["R4", "R5"], "description": "R5 противоречит требованию локальной обработки R4"}
+]

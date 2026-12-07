@@ -1,0 +1,8 @@
+.env
+api_keys.py
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+my_runs/
+colab_runs/

@@ -1,0 +1,20 @@
+{
+    // python из окружения reqeval/.venv (в нём pytest для тестов)
+    "python.defaultInterpreterPath": "${workspaceFolder}/reqeval/.venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+
+    // вкладка с колбой слева: тесты reqeval и llm_review
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.cwd": "${workspaceFolder}/reqeval",
+    "python.testing.pytestArgs": ["tests"],
+
+    // служебные файлы latex и кэши не показывать в дереве файлов
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true,
+        "**/*.aux": true, "**/*.bbl": true, "**/*.bcf": true, "**/*.blg": true,
+        "**/*.log": true, "**/*.out": true, "**/*.run.xml": true, "**/*.toc": true,
+        "**/*.nav": true, "**/*.snm": true, "**/*.idx": true
+    }
+}

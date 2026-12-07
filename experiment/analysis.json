@@ -1,0 +1,945 @@
+{
+  "alpha": 0.05,
+  "defects": 12,
+  "approaches": {
+    "plain": {
+      "runs": 10,
+      "model": [
+        "openai/gpt-oss-120b"
+      ],
+      "recall": {
+        "mean": 0.6,
+        "sd": 0.12909944487358055,
+        "median": 0.5833333333333334,
+        "ci95": [
+          0.5250000000000001,
+          0.675
+        ],
+        "values": [
+          0.6666666666666666,
+          0.5,
+          0.5,
+          0.5,
+          0.6666666666666666,
+          0.8333333333333334,
+          0.5833333333333334,
+          0.75,
+          0.5833333333333334,
+          0.4166666666666667
+        ]
+      },
+      "precision": {
+        "mean": 0.48761105724341025,
+        "sd": 0.08323336185091315,
+        "median": 0.4733893557422969,
+        "ci95": [
+          0.44086502100840336,
+          0.5385160907311642
+        ],
+        "values": [
+          0.6153846153846154,
+          0.5,
+          0.4,
+          0.42857142857142855,
+          0.5625,
+          0.6111111111111112,
+          0.4117647058823529,
+          0.47619047619047616,
+          0.47058823529411764,
+          0.4
+        ]
+      },
+      "f1": {
+        "mean": 0.5355656993035113,
+        "sd": 0.09528378578675879,
+        "median": 0.5104651162790698,
+        "ci95": [
+          0.4810009054138794,
+          0.5932050928782858
+        ],
+        "values": [
+          0.64,
+          0.5,
+          0.4444444444444445,
+          0.4615384615384615,
+          0.6101694915254238,
+          0.7051282051282051,
+          0.4827586206896552,
+          0.58252427184466,
+          0.5209302325581395,
+          0.4081632653061225
+        ]
+      },
+      "findings": {
+        "mean": 16.3,
+        "sd": 2.907843798341918,
+        "median": 16.5,
+        "ci95": [
+          14.6,
+          18.0
+        ],
+        "values": [
+          13,
+          12,
+          20,
+          14,
+          16,
+          18,
+          17,
+          21,
+          17,
+          15
+        ]
+      },
+      "stability_all_any": 0.2727272727272727,
+      "stability_pairwise_jaccard": 0.6818326118326119,
+      "recall_by_type": {
+        "ambiguous": 0.6,
+        "unverifiable": 0.05,
+        "inconsistent": 0.7,
+        "incomplete": 0.8666666666666666,
+        "compound": 0.6
+      },
+      "recall_union": 0.9166666666666666,
+      "resources": {
+        "requests_per_run": 1,
+        "runs_with_tokens": 7,
+        "prompt_tokens_mean": 957.0,
+        "completion_tokens_mean": 2987.714285714286,
+        "api_seconds_mean": 6.942857142857143,
+        "findings_to_review_mean": 16.3
+      }
+    },
+    "bmad": {
+      "runs": 10,
+      "model": [
+        "openai/gpt-oss-120b"
+      ],
+      "recall": {
+        "mean": 0.5583333333333333,
+        "sd": 0.07905694150420949,
+        "median": 0.5833333333333334,
+        "ci95": [
+          0.5083333333333334,
+          0.6000000000000001
+        ],
+        "values": [
+          0.5833333333333334,
+          0.6666666666666666,
+          0.5,
+          0.5833333333333334,
+          0.5833333333333334,
+          0.5,
+          0.4166666666666667,
+          0.6666666666666666,
+          0.5833333333333334,
+          0.5
+        ]
+      },
+      "precision": {
+        "mean": 0.47971028971028973,
+        "sd": 0.054329824548885845,
+        "median": 0.4641025641025641,
+        "ci95": [
+          0.44872073759573766,
+          0.5135207292707293
+        ],
+        "values": [
+          0.5833333333333334,
+          0.5,
+          0.46153846153846156,
+          0.4666666666666667,
+          0.42857142857142855,
+          0.46153846153846156,
+          0.5454545454545454,
+          0.45,
+          0.4,
+          0.5
+        ]
+      },
+      "f1": {
+        "mean": 0.5111728719243398,
+        "sd": 0.0405159117856745,
+        "median": 0.4970588235294118,
+        "ci95": [
+          0.48940717126834715,
+          0.5371395335511608
+        ],
+        "values": [
+          0.5833333333333334,
+          0.5714285714285715,
+          0.48000000000000004,
+          0.5185185185185186,
+          0.49411764705882355,
+          0.48000000000000004,
+          0.47244094488188976,
+          0.5373134328358209,
+          0.4745762711864407,
+          0.5
+        ]
+      },
+      "findings": {
+        "mean": 15.3,
+        "sd": 3.7727090178455764,
+        "median": 14.0,
+        "ci95": [
+          13.2,
+          17.6
+        ],
+        "values": [
+          12,
+          16,
+          13,
+          15,
+          21,
+          13,
+          11,
+          20,
+          20,
+          12
+        ]
+      },
+      "stability_all_any": 0.4,
+      "stability_pairwise_jaccard": 0.7503086419753088,
+      "recall_by_type": {
+        "ambiguous": 0.7,
+        "unverifiable": 0.15,
+        "inconsistent": 0.5,
+        "incomplete": 0.8999999999999998,
+        "compound": 0.1
+      },
+      "recall_union": 0.8333333333333334,
+      "resources": {
+        "requests_per_run": 1,
+        "runs_with_tokens": 7,
+        "prompt_tokens_mean": 1338.2857142857142,
+        "completion_tokens_mean": 3572.5714285714284,
+        "api_seconds_mean": 8.571428571428571,
+        "findings_to_review_mean": 15.3
+      }
+    },
+    "kiro": {
+      "runs": 10,
+      "model": [
+        "openai/gpt-oss-120b"
+      ],
+      "recall": {
+        "mean": 0.55,
+        "sd": 0.13721210039142745,
+        "median": 0.5833333333333334,
+        "ci95": [
+          0.4666666666666666,
+          0.6250000000000001
+        ],
+        "values": [
+          0.5,
+          0.5,
+          0.3333333333333333,
+          0.5833333333333334,
+          0.5833333333333334,
+          0.3333333333333333,
+          0.6666666666666666,
+          0.75,
+          0.6666666666666666,
+          0.5833333333333334
+        ]
+      },
+      "precision": {
+        "mean": 0.47267085039143864,
+        "sd": 0.08184440166878752,
+        "median": 0.4852941176470588,
+        "ci95": [
+          0.4208214285714286,
+          0.5170828305681248
+        ],
+        "values": [
+          0.5,
+          0.5,
+          0.5,
+          0.6,
+          0.5384615384615384,
+          0.2857142857142857,
+          0.4444444444444444,
+          0.45,
+          0.47058823529411764,
+          0.4375
+        ]
+      },
+      "f1": {
+        "mean": 0.5006799074731323,
+        "sd": 0.08605660081316226,
+        "median": 0.5166666666666666,
+        "ci95": [
+          0.4441025641025641,
+          0.5448993767200907
+        ],
+        "values": [
+          0.5,
+          0.5,
+          0.4,
+          0.591549295774648,
+          0.5599999999999999,
+          0.30769230769230765,
+          0.5333333333333333,
+          0.5625000000000001,
+          0.5517241379310345,
+          0.5
+        ]
+      },
+      "findings": {
+        "mean": 14.9,
+        "sd": 2.960855732160327,
+        "median": 14.5,
+        "ci95": [
+          13.1,
+          16.7
+        ],
+        "values": [
+          12,
+          14,
+          10,
+          15,
+          13,
+          14,
+          18,
+          20,
+          17,
+          16
+        ]
+      },
+      "stability_all_any": 0.18181818181818182,
+      "stability_pairwise_jaccard": 0.502255090588424,
+      "recall_by_type": {
+        "ambiguous": 0.7,
+        "unverifiable": 0.4,
+        "inconsistent": 0.4666666666666666,
+        "incomplete": 0.5666666666666667,
+        "compound": 0.6
+      },
+      "recall_union": 0.9166666666666666,
+      "resources": {
+        "requests_per_run": 2,
+        "runs_with_tokens": 10,
+        "prompt_tokens_mean": 3220.2,
+        "completion_tokens_mean": 4112.6,
+        "api_seconds_mean": 10.350000000000001,
+        "findings_to_review_mean": 14.9
+      }
+    }
+  },
+  "tests": {
+    "recall": {
+      "kruskal_wallis": {
+        "H": 0.4957206677639311,
+        "p": 0.7804689407334301,
+        "reject_H0": false
+      },
+      "pairwise_mann_whitney_holm": [
+        {
+          "pair": "plain vs bmad",
+          "p": 0.5585196618095095,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.16
+        },
+        {
+          "pair": "plain vs kiro",
+          "p": 0.5893293699428754,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.15
+        },
+        {
+          "pair": "bmad vs kiro",
+          "p": 0.9688132105639432,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": -0.02
+        }
+      ]
+    },
+    "precision": {
+      "kruskal_wallis": {
+        "H": 0.02019317160826193,
+        "p": 0.9899542136076941,
+        "reject_H0": false
+      },
+      "pairwise_mann_whitney_holm": [
+        {
+          "pair": "plain vs bmad",
+          "p": 0.9395156100435313,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.03
+        },
+        {
+          "pair": "plain vs kiro",
+          "p": 0.9697131001162003,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": -0.02
+        },
+        {
+          "pair": "bmad vs kiro",
+          "p": 0.9392393266718704,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": -0.03
+        }
+      ]
+    },
+    "f1": {
+      "kruskal_wallis": {
+        "H": 0.38113544926240106,
+        "p": 0.8264897821179289,
+        "reject_H0": false
+      },
+      "pairwise_mann_whitney_holm": [
+        {
+          "pair": "plain vs bmad",
+          "p": 0.7052456444320859,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.11
+        },
+        {
+          "pair": "plain vs kiro",
+          "p": 0.7043957098378262,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.11
+        },
+        {
+          "pair": "bmad vs kiro",
+          "p": 0.5951747766319654,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": -0.15
+        }
+      ]
+    },
+    "findings": {
+      "kruskal_wallis": {
+        "H": 1.1757814256802275,
+        "p": 0.5554977541526689,
+        "reject_H0": false
+      },
+      "pairwise_mann_whitney_holm": [
+        {
+          "pair": "plain vs bmad",
+          "p": 0.40283484272783465,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.23
+        },
+        {
+          "pair": "plain vs kiro",
+          "p": 0.34215086635386227,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.26
+        },
+        {
+          "pair": "bmad vs kiro",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false,
+          "cliffs_delta": 0.0
+        }
+      ]
+    },
+    "defect_fisher_holm": {
+      "plain vs bmad": [
+        {
+          "defect": "D1",
+          "plain": "3/10",
+          "bmad": "1/10",
+          "p": 0.5820433436532508,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D2",
+          "plain": "6/10",
+          "bmad": "10/10",
+          "p": 0.08668730650154799,
+          "p_holm": 0.8668730650154799,
+          "reject_H0": false
+        },
+        {
+          "defect": "D3",
+          "plain": "1/10",
+          "bmad": "3/10",
+          "p": 0.5820433436532508,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D4",
+          "plain": "10/10",
+          "bmad": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D5",
+          "plain": "1/10",
+          "bmad": "0/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D6",
+          "plain": "10/10",
+          "bmad": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D7",
+          "plain": "7/10",
+          "bmad": "9/10",
+          "p": 0.5820433436532508,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D8",
+          "plain": "6/10",
+          "bmad": "1/10",
+          "p": 0.057275541795665644,
+          "p_holm": 0.630030959752322,
+          "reject_H0": false
+        },
+        {
+          "defect": "D9",
+          "plain": "9/10",
+          "bmad": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D10",
+          "plain": "0/10",
+          "bmad": "0/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D11",
+          "plain": "10/10",
+          "bmad": "5/10",
+          "p": 0.032507739938080496,
+          "p_holm": 0.39009287925696595,
+          "reject_H0": false
+        },
+        {
+          "defect": "D12",
+          "plain": "9/10",
+          "bmad": "8/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        }
+      ],
+      "plain vs kiro": [
+        {
+          "defect": "D1",
+          "plain": "3/10",
+          "kiro": "6/10",
+          "p": 0.3698499642772088,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D2",
+          "plain": "6/10",
+          "kiro": "7/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D3",
+          "plain": "1/10",
+          "kiro": "4/10",
+          "p": 0.30340557275541796,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D4",
+          "plain": "10/10",
+          "kiro": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D5",
+          "plain": "1/10",
+          "kiro": "0/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D6",
+          "plain": "10/10",
+          "kiro": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D7",
+          "plain": "7/10",
+          "kiro": "5/10",
+          "p": 0.6499166468206717,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D8",
+          "plain": "6/10",
+          "kiro": "6/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D9",
+          "plain": "9/10",
+          "kiro": "8/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D10",
+          "plain": "0/10",
+          "kiro": "4/10",
+          "p": 0.08668730650154799,
+          "p_holm": 0.8668730650154799,
+          "reject_H0": false
+        },
+        {
+          "defect": "D11",
+          "plain": "10/10",
+          "kiro": "4/10",
+          "p": 0.010835913312693499,
+          "p_holm": 0.11919504643962849,
+          "reject_H0": false
+        },
+        {
+          "defect": "D12",
+          "plain": "9/10",
+          "kiro": "2/10",
+          "p": 0.005477494641581328,
+          "p_holm": 0.06572993569897594,
+          "reject_H0": false
+        }
+      ],
+      "bmad vs kiro": [
+        {
+          "defect": "D1",
+          "bmad": "1/10",
+          "kiro": "6/10",
+          "p": 0.057275541795665644,
+          "p_holm": 0.630030959752322,
+          "reject_H0": false
+        },
+        {
+          "defect": "D2",
+          "bmad": "10/10",
+          "kiro": "7/10",
+          "p": 0.21052631578947367,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D3",
+          "bmad": "3/10",
+          "kiro": "4/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D4",
+          "bmad": "10/10",
+          "kiro": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D5",
+          "bmad": "0/10",
+          "kiro": "0/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D6",
+          "bmad": "10/10",
+          "kiro": "10/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D7",
+          "bmad": "9/10",
+          "kiro": "5/10",
+          "p": 0.14086687306501547,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D8",
+          "bmad": "1/10",
+          "kiro": "6/10",
+          "p": 0.057275541795665644,
+          "p_holm": 0.630030959752322,
+          "reject_H0": false
+        },
+        {
+          "defect": "D9",
+          "bmad": "10/10",
+          "kiro": "8/10",
+          "p": 0.4736842105263158,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D10",
+          "bmad": "0/10",
+          "kiro": "4/10",
+          "p": 0.08668730650154799,
+          "p_holm": 0.7801857585139319,
+          "reject_H0": false
+        },
+        {
+          "defect": "D11",
+          "bmad": "5/10",
+          "kiro": "4/10",
+          "p": 1.0,
+          "p_holm": 1.0,
+          "reject_H0": false
+        },
+        {
+          "defect": "D12",
+          "bmad": "8/10",
+          "kiro": "2/10",
+          "p": 0.023014137565221155,
+          "p_holm": 0.2761696507826539,
+          "reject_H0": false
+        }
+      ]
+    }
+  },
+  "defect_detection": {
+    "D1": {
+      "type": "ambiguous",
+      "req_ids": [
+        "NFR1"
+      ],
+      "found": {
+        "plain": 3,
+        "bmad": 1,
+        "kiro": 6
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D2": {
+      "type": "ambiguous",
+      "req_ids": [
+        "FR7"
+      ],
+      "found": {
+        "plain": 6,
+        "bmad": 10,
+        "kiro": 7
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D3": {
+      "type": "unverifiable",
+      "req_ids": [
+        "NFR3"
+      ],
+      "found": {
+        "plain": 1,
+        "bmad": 3,
+        "kiro": 4
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D4": {
+      "type": "inconsistent",
+      "req_ids": [
+        "FR12",
+        "NFR2"
+      ],
+      "found": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D5": {
+      "type": "inconsistent",
+      "req_ids": [
+        "FR7",
+        "NFR4"
+      ],
+      "found": {
+        "plain": 1,
+        "bmad": 0,
+        "kiro": 0
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D6": {
+      "type": "incomplete",
+      "req_ids": [
+        "FR11"
+      ],
+      "found": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D7": {
+      "type": "incomplete",
+      "req_ids": [
+        "FR8"
+      ],
+      "found": {
+        "plain": 7,
+        "bmad": 9,
+        "kiro": 5
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D8": {
+      "type": "compound",
+      "req_ids": [
+        "FR10"
+      ],
+      "found": {
+        "plain": 6,
+        "bmad": 1,
+        "kiro": 6
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D9": {
+      "type": "ambiguous",
+      "req_ids": [
+        "FR5"
+      ],
+      "found": {
+        "plain": 9,
+        "bmad": 10,
+        "kiro": 8
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D10": {
+      "type": "unverifiable",
+      "req_ids": [
+        "NFR5"
+      ],
+      "found": {
+        "plain": 0,
+        "bmad": 0,
+        "kiro": 4
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D11": {
+      "type": "inconsistent",
+      "req_ids": [
+        "FR13",
+        "NFR1"
+      ],
+      "found": {
+        "plain": 10,
+        "bmad": 5,
+        "kiro": 4
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    },
+    "D12": {
+      "type": "incomplete",
+      "req_ids": [
+        "FR1"
+      ],
+      "found": {
+        "plain": 9,
+        "bmad": 8,
+        "kiro": 2
+      },
+      "runs": {
+        "plain": 10,
+        "bmad": 10,
+        "kiro": 10
+      }
+    }
+  }
+}

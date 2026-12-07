@@ -1,0 +1,253 @@
+{
+  "defects": 12,
+  "runs": [
+    {
+      "findings": 12,
+      "found": [
+        "D10",
+        "D3",
+        "D4",
+        "D6",
+        "D8",
+        "D9"
+      ],
+      "recall": 0.5,
+      "precision": 0.5,
+      "f1": 0.5,
+      "recall_by_type": {
+        "ambiguous": 0.3333333333333333,
+        "compound": 1.0,
+        "incomplete": 0.3333333333333333,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 1.0
+      }
+    },
+    {
+      "findings": 14,
+      "found": [
+        "D11",
+        "D12",
+        "D2",
+        "D4",
+        "D6",
+        "D9"
+      ],
+      "recall": 0.5,
+      "precision": 0.5,
+      "f1": 0.5,
+      "recall_by_type": {
+        "ambiguous": 0.6666666666666666,
+        "compound": 0.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.6666666666666666,
+        "unverifiable": 0.0
+      }
+    },
+    {
+      "findings": 10,
+      "found": [
+        "D4",
+        "D6",
+        "D7",
+        "D9"
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.5,
+      "f1": 0.4,
+      "recall_by_type": {
+        "ambiguous": 0.3333333333333333,
+        "compound": 0.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 0.0
+      }
+    },
+    {
+      "findings": 15,
+      "found": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D6",
+        "D7",
+        "D9"
+      ],
+      "recall": 0.5833333333333334,
+      "precision": 0.6,
+      "f1": 0.591549295774648,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 0.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 0.5
+      }
+    },
+    {
+      "findings": 13,
+      "found": [
+        "D2",
+        "D3",
+        "D4",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ],
+      "recall": 0.5833333333333334,
+      "precision": 0.5384615384615384,
+      "f1": 0.5599999999999999,
+      "recall_by_type": {
+        "ambiguous": 0.6666666666666666,
+        "compound": 1.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 0.5
+      }
+    },
+    {
+      "findings": 14,
+      "found": [
+        "D1",
+        "D4",
+        "D6",
+        "D7"
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.2857142857142857,
+      "f1": 0.30769230769230765,
+      "recall_by_type": {
+        "ambiguous": 0.3333333333333333,
+        "compound": 0.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 0.0
+      }
+    },
+    {
+      "findings": 18,
+      "found": [
+        "D1",
+        "D11",
+        "D2",
+        "D4",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ],
+      "recall": 0.6666666666666666,
+      "precision": 0.4444444444444444,
+      "f1": 0.5333333333333333,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 1.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.6666666666666666,
+        "unverifiable": 0.0
+      }
+    },
+    {
+      "findings": 20,
+      "found": [
+        "D1",
+        "D10",
+        "D11",
+        "D2",
+        "D3",
+        "D4",
+        "D6",
+        "D8",
+        "D9"
+      ],
+      "recall": 0.75,
+      "precision": 0.45,
+      "f1": 0.5625000000000001,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 1.0,
+        "incomplete": 0.3333333333333333,
+        "inconsistent": 0.6666666666666666,
+        "unverifiable": 1.0
+      }
+    },
+    {
+      "findings": 17,
+      "found": [
+        "D1",
+        "D10",
+        "D11",
+        "D12",
+        "D2",
+        "D4",
+        "D6",
+        "D8"
+      ],
+      "recall": 0.6666666666666666,
+      "precision": 0.47058823529411764,
+      "f1": 0.5517241379310345,
+      "recall_by_type": {
+        "ambiguous": 0.6666666666666666,
+        "compound": 1.0,
+        "incomplete": 0.6666666666666666,
+        "inconsistent": 0.6666666666666666,
+        "unverifiable": 0.5
+      }
+    },
+    {
+      "findings": 16,
+      "found": [
+        "D1",
+        "D10",
+        "D2",
+        "D4",
+        "D6",
+        "D8",
+        "D9"
+      ],
+      "recall": 0.5833333333333334,
+      "precision": 0.4375,
+      "f1": 0.5,
+      "recall_by_type": {
+        "ambiguous": 1.0,
+        "compound": 1.0,
+        "incomplete": 0.3333333333333333,
+        "inconsistent": 0.3333333333333333,
+        "unverifiable": 0.5
+      }
+    }
+  ],
+  "summary": {
+    "recall": {
+      "mean": 0.55,
+      "sd": 0.13721210039142745
+    },
+    "precision": {
+      "mean": 0.47267085039143864,
+      "sd": 0.08184440166878754
+    },
+    "f1": {
+      "mean": 0.5006799074731324,
+      "sd": 0.08605660081316226
+    },
+    "found_in_every_run": [
+      "D4",
+      "D6"
+    ],
+    "found_in_any_run": [
+      "D1",
+      "D10",
+      "D11",
+      "D12",
+      "D2",
+      "D3",
+      "D4",
+      "D6",
+      "D7",
+      "D8",
+      "D9"
+    ],
+    "stability": 0.18181818181818182
+  }
+}

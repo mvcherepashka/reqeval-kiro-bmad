@@ -1,0 +1,206 @@
+### system
+Ты работаешь как среда разработки от спецификации (spec-driven development, подход Kiro). Перепиши каждое требование в нотации EARS (Easy Approach to Requirements Syntax): «КОГДА <событие>, СИСТЕМА ДОЛЖНА <реакция>», «ПОКА <состояние>, …», «ЕСЛИ <нежелательное событие>, ТО СИСТЕМА ДОЛЖНА …», «СИСТЕМА ДОЛЖНА …». Для каждого требования дай одну или несколько EARS-строк с его номером. Если требование нельзя записать в EARS без догадок, так и отметь и напиши, каких сведений не хватает. Ответь списком строк вида «FR1: …».
+
+### user
+Ниже требования к программе Spotter — голосовому помощнику для пилота в автосимуляторе Assetto Corsa.
+
+Требования:
+FR1. Система должна читать телеметрию Assetto Corsa в реальном времени и записывать её.
+FR2. Система должна определять момент завершения поворота или связки и формировать рекомендацию по прохождению.
+FR3. Система должна определять отличие прохода от предела и ориентиров по группам «линия, торможение, скорость в дуге, газ, плавность» и оценивать цену отличия во времени.
+FR4. Система должна приписывать последствие (например, медленную дугу) причине.
+FR5. Система должна проверять гипотезу о причине на модели движения автомобиля. Если модель и журнал расходятся, она должна иметь приоритет.
+FR6. Система должна обнаруживать вылеты и определять их причину и поверхность (поребрик, асфальт за линией, трава).
+FR7. Система должна выдавать понятную рекомендацию голосом, с градацией «чуть / — / намного» и без чисел.
+FR8. Система должна принимать отметки пилота кнопками на руле и учитывать их в дальнейшем выборе. Система должна поддерживать все популярные рули.
+FR9. Система должна записывать журнал: для каждого кандидата в рекомендации — основание выбора или отсева.
+FR10. Система должна отображать разбор сессии, круга и поворота на графиках, экспортировать отчёт в PDF и отправлять его тренеру по электронной почте.
+FR11. Система должна хранить сессии, круги, проходы, рекомендации и отметки в течение срока, который будет определён позднее.
+FR12. Система должна отвечать голосом на вопросы пилота о сессии, используя облачную языковую модель.
+FR13. Рекомендация должна звучать не позднее 3 с после завершения поворота.
+NFR1. Задержка. Рекомендация должна прозвучать достаточно быстро после завершения поворота, пока пилот помнит свои действия, и до следующего сложного участка. Целевое значение — не более 1 с от срабатывания до начала фразы.
+NFR2. Локальность. Вся обработка, включая синтез речи и языковую модель, выполняется на компьютере пилота без обращения к сетевым сервисам.
+NFR3. Совместная работа с симулятором. Вычисления не должны заметно снижать частоту кадров симулятора.
+NFR4. Краткость и безопасность фразы. Фраза не должна отвлекать пилота: допускается до трёх рекомендаций подряд, без чисел, со словесной градацией.
+NFR5. Объяснимость. Каждое решение системы должно быть понятно пилоту и восстановимо по журналу.
+NFR6. Переносимость. Методы не должны опираться на знание конкретной трассы и автомобиля; при отсутствии эталонов система должна работать, понижая уверенность.
+C1. Ограничения. Система разрабатывается для симулятора Assetto Corsa под управлением Windows.
+
+### assistant
+**FR1:**  
+WHEN Assetto Corsa provides telemetry data, **SYSTEM SHALL** read the telemetry in real time and record it.  
+
+**FR2:**  
+WHEN the system detects the end of a corner or a sequence of corners, **SYSTEM SHALL** generate a recommendation for the next passage.  
+*⚠️ Недостаёт точного определения события «завершение поворота/связки» (какие параметры считаются признаком завершения).*
+
+**FR3:**  
+WHEN a lap passage is compared with the performance limits, **SYSTEM SHALL** evaluate the deviation for the groups *line, braking, speed in the arc, throttle, smoothness* and calculate the time‑cost of that deviation.  
+*⚠️ Не указаны пороговые значения и формулы расчёта «цены отличия во времени».*
+
+**FR4:**  
+WHEN a consequence (e.g., a slow arc) is observed, **SYSTEM SHALL** associate that consequence with its cause.  
+
+**FR5:**  
+WHEN the system formulates a hypothesis about a cause, **SYSTEM SHALL** verify the hypothesis against the vehicle‑motion model;  
+IF the model output and the telemetry log diverge, **THEN SYSTEM SHALL** give priority to the hypothesis.  
+*⚠️ Не указано, как именно сравнивать модель и журнал (метрика, допустимое отклонение).*
+
+**FR6:**  
+WHEN an off‑track event (a “fly‑out”) is detected, **SYSTEM SHALL** identify the surface type (curb, asphalt beyond the line, grass) and determine the cause of the fly‑out.  
+
+**FR7:**  
+WHEN a recommendation is ready, **SYSTEM SHALL** deliver it verbally with a qualitative gradation (*slightly / — / much*) and **SHALL NOT** include numeric values.  
+
+**FR8:**  
+WHEN the pilot presses a button on the steering wheel, **SYSTEM SHALL** register the marker and use it in subsequent decision making;  
+**SYSTEM SHALL** support all popular steering‑wheel models.  
+
+**FR9:**  
+WHEN a candidate recommendation is considered, **SYSTEM SHALL** write to the log the rationale for its acceptance or rejection.  
+
+**FR10:**  
+WHEN the pilot requests a session analysis, **SYSTEM SHALL** display lap‑ and corner‑level breakdowns on graphs, **SHALL** export a PDF report, and **SHALL** email the report to the coach.  
+
+**FR11:**  
+**SYSTEM SHALL** retain sessions, laps, passages, recommendations and pilot markers for a retention period that will be defined later.  
+
+**FR12:**  
+WHEN the pilot asks a question about the session, **SYSTEM SHALL** answer verbally using a cloud‑based language model.  
+
+**FR13:**  
+WHEN a corner is completed, **SYSTEM SHALL** issue the recommendation no later than **3 seconds** after the corner end.  
+
+---
+
+### Нефункциональные требования (NFR)
+
+**NFR1:**  
+WHEN a recommendation is triggered, **SYSTEM SHALL** start speaking within **1 second** from trigger to the beginning of the phrase.  
+
+**NFR2:**  
+WHILE operating, **SYSTEM SHALL** perform all processing, speech synthesis and language‑model inference locally on the pilot’s computer **WITHOUT** contacting external network services.  
+
+**NFR3:**  
+WHILE the simulator runs, **SYSTEM SHALL** keep its computational load such that the simulator’s frame‑rate is not noticeably reduced.  
+
+**NFR4:**  
+WHEN delivering a phrase, **SYSTEM SHALL** limit the output to at most three consecutive recommendations, contain **NO** numbers, and use only verbal gradations, to avoid distracting the pilot.  
+
+**NFR5:**  
+**SYSTEM SHALL** make every decision explainable and fully reconstructable from the journal.  
+
+**NFR6:**  
+**SYSTEM SHALL** operate without relying on track‑specific or car‑specific knowledge; IF such reference data are unavailable, **SYSTEM SHALL** lower its confidence level while still providing recommendations.  
+
+---
+
+### Ограничения
+
+**C1:**  
+**SYSTEM SHALL** be developed for the Assetto Corsa simulator running on **Windows**.  
+
+### user
+Теперь проанализируй требования перед переходом к проектированию, как функция анализа требований в Kiro: найди логические противоречия, неоднозначности, конфликтующие ограничения и пропуски. Используй исходный текст и свою EARS-запись: места, которые не удалось записать в EARS, указывают на проблемы.
+
+Проверь их качество: найди неоднозначные, непроверяемые, противоречивые, неполные и составные требования. Для каждой найденной проблемы укажи номер требования (или несколько), в чём проблема и как её исправить. Не переписывай требования целиком.
+
+Ответь только JSON без пояснений вокруг, по-русски, в таком виде:
+{"findings": [{"req_ids": ["FR1"], "type": "ambiguous", "text": "в чём проблема", "fix": "как исправить"}]}
+Поле type — одно из: ambiguous (неоднозначность), unverifiable (непроверяемость), inconsistent (противоречие между требованиями), incomplete (неполнота), compound (составное требование), other (прочее). Одна проблема — одна запись.
+
+### assistant
+{
+  "findings": [
+    {
+      "req_ids": ["FR2"],
+      "type": "incomplete",
+      "text": "Не определено, какие параметры телеметрии считаются признаком завершения поворота или связки.",
+      "fix": "Уточнить критерии завершения (например, угол руля, время без ускорения, выход из зоны трассы)."
+    },
+    {
+      "req_ids": ["FR3"],
+      "type": "incomplete",
+      "text": "Отсутствуют пороговые значения и формулы для оценки «цены отличия во времени» и для групп «линия, торможение, скорость в дуге, газ, плавность».",
+      "fix": "Добавить конкретные метрики, формулы расчёта отклонения и допустимые диапазоны."
+    },
+    {
+      "req_ids": ["FR4"],
+      "type": "ambiguous",
+      "text": "Не описано, как система должна связывать последствие (например, медленную дугу) с причиной.",
+      "fix": "Определить алгоритм или правила сопоставления последствий и причин (например, правила на основе причинно‑следственного графа)."
+    },
+    {
+      "req_ids": ["FR5"],
+      "type": "ambiguous",
+      "text": "Неясно, как сравнивать модель движения автомобиля с журналом и что значит «модель и журнал расходятся».",
+      "fix": "Указать метрику сравнения (например, среднеквадратичное отклонение) и пороговое значение расхождения."
+    },
+    {
+      "req_ids": ["FR6"],
+      "type": "ambiguous",
+      "text": "Не описано, каким образом система определяет причину вылета и тип поверхности.",
+      "fix": "Сформулировать правила или модели, используемые для классификации поверхности и вывода причины."
+    },
+    {
+      "req_ids": ["FR7"],
+      "type": "ambiguous",
+      "text": "Термин «понятную рекомендацию» субъективен, нет критериев оценки понятности.",
+      "fix": "Ввести список допустимых фраз и критерий их оценки (например, длина ≤ 8 слов, отсутствие технических терминов)."
+    },
+    {
+      "req_ids": ["FR8"],
+      "type": "ambiguous",
+      "text": "«Все популярные рули» не определено, нет списка поддерживаемых моделей.",
+      "fix": "Составить перечень поддерживаемых рулей или указать критерий их выбора."
+    },
+    {
+      "req_ids": ["FR9"],
+      "type": "ambiguous",
+      "text": "Неясно, что считается «кандидатом в рекомендацию» и какие детали должны фиксироваться в журнале.",
+      "fix": "Дать определение кандидату и структуру записи (например, причина, оценка, итоговое решение)."
+    },
+    {
+      "req_ids": ["FR10", "NFR2"],
+      "type": "inconsistent",
+      "text": "FR10 требует отправку отчёта по электронной почте, а NFR2 запрещает обращение к сетевым сервисам.",
+      "fix": "Либо разрешить локальную отправку (например, через SMTP‑сервер в локальной сети), либо убрать требование отправки по email."
+    },
+    {
+      "req_ids": ["FR12", "NFR2"],
+      "type": "inconsistent",
+      "text": "FR12 использует облачную языковую модель, что противоречит NFR2, требующему полностью локальную обработку.",
+      "fix": "Заменить облачную модель на полностью локальную (например, открытый LLM) или изменить NFR2, разрешив ограниченный доступ к облаку."
+    },
+    {
+      "req_ids": ["NFR1"],
+      "type": "ambiguous",
+      "text": "Термины «достаточно быстро», «до следующего сложного участка» не имеют чётких измеримых критериев.",
+      "fix": "Уточнить, что «достаточно быстро» = ≤ 1 секунда от срабатывания до начала речи (как в NFR1), а «сложный участок» — определить порог сложности (например, угол > 30°)."
+    },
+    {
+      "req_ids": ["NFR4"],
+      "type": "ambiguous",
+      "text": "Не определено, что считается «рекомендацией подряд» и как измеряется их количество.",
+      "fix": "Установить правило: не более трёх рекомендаций, разделённых интервалом ≥ 5 секунд, без наложения."
+    },
+    {
+      "req_ids": ["FR11"],
+      "type": "incomplete",
+      "text": "Не указано конкретное время хранения данных; сказано «будет определён позднее».",
+      "fix": "Задать минимальное и максимальное время хранения (например, 6 месяцев) или указать, что срок будет фиксирован в проектной документации."
+    },
+    {
+      "req_ids": ["FR13", "NFR1"],
+      "type": "ambiguous",
+      "text": "FR13 ограничивает время рекомендации 3 секундами после завершения поворота, а NFR1 требует начало фразы ≤ 1 секунда от срабатывания; неясно, совпадают ли эти точки отсчёта.",
+      "fix": "Согласовать точки отсчёта: «срабатывание» = момент завершения поворота, и уточнить, что начало фразы должно быть ≤ 1 секунда, а окончание ≤ 3 секунды."
+    },
+    {
+      "req_ids": ["NFR3"],
+      "type": "ambiguous",
+      "text": "Фраза «не заметно снижать частоту кадров» не имеет измеримого порога.",
+      "fix": "Определить количественный критерий, например, снижение FPS не более 5 % при нагрузке системы."
+    }
+  ]
+}

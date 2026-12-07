@@ -1,0 +1,34 @@
+{
+  "defects": 3,
+  "runs": [
+    {
+      "findings": 10,
+      "found": [],
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "recall_by_type": {
+        "ambiguous": 0.0,
+        "compound": 0.0,
+        "inconsistent": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "recall": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "precision": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "f1": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "found_in_every_run": [],
+    "found_in_any_run": [],
+    "stability": 1.0
+  }
+}
